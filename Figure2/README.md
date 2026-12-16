@@ -1,16 +1,15 @@
 # Figure 2
 
-Open the repository root as the current folder in MATLAB. Use Statistics and Machine Learning Toolbox and CircStat. Set `dataRoot` to the parent of the `05*` control experiment folder, and set `circStatPath` to the folder containing `circ_mean.m` and `circ_corrcc.m`.
+Open the repository root as the current folder in MATLAB. Use Statistics and Machine Learning Toolbox. Set `dataRoot` to the parent of the `05*` control experiment folder.
 
-The panel B decoder uses CircStat for circular means and correlations. Panels A and D run the same analysis when you pass a session data folder. If CircStat is already on the MATLAB path, omit the `circularStatsPath` option.
+Figure 2 automatically loads the bundled CircStat functions for circular means and correlations. The files come from the CircStat version used for the saved Figure 2 analysis. See [CircStat](https://github.com/circstat/circstat-matlab) and its [BSD license](third_party/CircStat/LICENSE.txt). Set `circularStatsPath` to use a different copy.
 
 ## Make panel B
 
 ```matlab
 addpath(fullfile(pwd, 'Figure2'))
 dataRoot = '/path/to/MMN';
-circStatPath = '/path/to/CircStat';
-[axB, r] = figure2B(dataRoot, [], 'circularStatsPath', circStatPath);
+[axB, r] = figure2B(dataRoot);
 exportgraphics(ancestor(axB, 'figure'), 'Figure2B.pdf', 'ContentType', 'vector');
 ```
 

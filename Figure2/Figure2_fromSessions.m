@@ -3,12 +3,12 @@ function results = Figure2_fromSessions(basepath,outdir,varargin)
 % angular shifts, and D shows standard/deviant full-space and on-manifold gains.
 % Layout: A (three plots) and B on top; C (blank) and D on the bottom.
 % Example (10 is the raw sorted session-list index, not the sample size):
-% r=Figure2_fromSessions('/path/to/MMN',[],'exampleSession',10, ...
-%   'circularStatsPath','/path/to/circstat');
+% r=Figure2_fromSessions('/path/to/MMN',[],'exampleSession',10);
 % figure2D(r);  % Draw D on its own. See also figure2A and figure2B.
-% Provide Statistics and Machine Learning Toolbox and CircStat (on the
-% MATLAB path or via circularStatsPath). The default data folder is data/
-% at the repository root. The default output folder is Figure2_results/.
+% Requires Statistics and Machine Learning Toolbox. The CircStat functions
+% are bundled. Use circularStatsPath to select a different CircStat folder.
+% The default input is data/ at the repository root and the default output
+% folder is Figure2_results/.
 % A uses the original estimate_stimDim/time-course helpers. B uses the
 % original circular decoder (100 repetitions, five folds, seven PCs). D uses
 % estimate_gain_modulation_inStimSubspace (10 repetitions), with FULL-space
@@ -52,7 +52,8 @@ addpath(repo,fullfile(repo,'population'),fullfile(repo,'make_data_file'), ...
     fullfile(repo,'decoding','infunction'));
 rng(prm.rngSeed,'twister');
 if isempty(fieldnames(prm.preparedData))
-    circularPath=configure_circular_stats(prm.circularStatsPath);
+    bundledCircStat=fullfile(repo,'third_party','CircStat');
+    circularPath=configure_circular_stats(prm.circularStatsPath,bundledCircStat);
     data=collect_data(basepath,prm);
 else
     data=prm.preparedData; circularPath='Prepared data; no decoder called';
@@ -288,16 +289,18 @@ edges=unique(intervals(:)); times=double(times(:)); times=times(times<edges(end)
 cumulative=[0;cumsum(histcounts(times,edges)')]; counts=cumulative(stop)-cumulative(start);
 end
 
-function selected=configure_circular_stats(requested)
+function selected=configure_circular_stats(requested,bundledPath)
 selected=char(requested);
-if ~isempty(selected)
-    if ~isfolder(selected), error('Fig2:CircularStats','Circular Stats folder does not exist: %s.',selected); end
-    addpath(selected);
+if isempty(selected)
+    selected=bundledPath;
 end
+if ~isfolder(selected)
+    error('Fig2:CircularStats','CircStat folder does not exist: %s.',selected);
+end
+addpath(selected);
 if isempty(which('circ_mean'))||isempty(which('circ_corrcc'))
-    error('Fig2:CircularStats','Add Circular Statistics Toolbox to your path, or pass circularStatsPath (circ_mean and circ_corrcc are required by the original decoder).');
+    error('Fig2:CircularStats','Cannot find circ_mean and circ_corrcc in the configured MATLAB path. Check the CircStat folder at %s.',selected);
 end
-if isempty(selected), selected=fileparts(which('circ_mean')); end
 end
 
 function validate_data(data)

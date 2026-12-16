@@ -3,7 +3,7 @@ function [ax,r] = figure2A(source,layout,varargin)
 % figure2A(dataRoot) computes Figure 2 from processed session files.
 % Pass the results struct to reuse the analysis for another panel.
 % The panels share a seeded run to preserve the original trial draws.
-% Example: figure2A(dataRoot,[],'exampleSession',10,'circularStatsPath',circStatPath).
+% Example: figure2A(dataRoot,[],'exampleSession',10).
 if nargin < 1, source=[]; end
 r=figure2_panel_results(source,varargin{:});
 if nargin < 2 || isempty(layout)

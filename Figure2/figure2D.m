@@ -3,7 +3,7 @@ function [ax,r] = figure2D(source,layout,varargin)
 % figure2D(dataRoot) computes Figure 2 from processed session files.
 % Pass the results struct to reuse the analysis for another panel.
 % The panels share a seeded run to preserve the original trial draws.
-% Use figure2D(dataRoot,[],'circularStatsPath',circStatPath) if CircStat is off the MATLAB path.
+% The shared analysis uses the bundled CircStat functions by default.
 if nargin < 1, source=[]; end
 r=figure2_panel_results(source,varargin{:});
 standalone=nargin < 2 || isempty(layout);
