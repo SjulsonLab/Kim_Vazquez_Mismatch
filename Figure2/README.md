@@ -2,7 +2,7 @@
 
 Open the repository root as the current folder in MATLAB. Use Statistics and Machine Learning Toolbox and CircStat. Set `dataRoot` to the parent of the `05*` control experiment folder, and set `circStatPath` to the folder containing `circ_mean.m` and `circ_corrcc.m`.
 
-If CircStat is already on the MATLAB path, omit the `circularStatsPath` name and value from the calls.
+The panel B decoder uses CircStat for circular means and correlations. Panels A and D run the same analysis when you pass a session data folder. If CircStat is already on the MATLAB path, omit the `circularStatsPath` option.
 
 ## Make panel B
 
@@ -27,12 +27,3 @@ figure2D(r);
 - [`figure2D.m`](figure2D.m) plots standard and deviant response gains in the full space and on the stimulus manifold.
 
 Each panel can also start from the data folder. Use the same arguments as in the `figure2B` example to compute the shared analysis.
-
-## Save the combined figure
-
-```matlab
-r = Figure2_fromSessions(dataRoot, fullfile(pwd, 'Figure2_results'), ...
-    'circularStatsPath', circStatPath);
-```
-
-[`Figure2_fromSessions.m`](Figure2_fromSessions.m) saves `Figure2.pdf` and `Figure2.png` with panels A, B, and D and a space for panel C. It also saves a results MAT file and CSV tables. Use `'exampleSession', sessionName` to select panel A's session by folder name.

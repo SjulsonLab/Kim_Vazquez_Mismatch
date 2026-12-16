@@ -30,12 +30,3 @@ axE = figure1E(rates);
 - [`figure1F.m`](figure1F.m) runs the nested standard-versus-deviant decoder and plots accuracy above the shuffled baseline. See `decoding.stats.FvsShuffle` for its p-values.
 
 Panels D and E can also take `dataRoot` directly to compute their own rates.
-
-## Save the combined figure
-
-```matlab
-r = Figure1_fromSessions(dataRoot, fullfile(pwd, 'Figure1_results'), ...
-    'recomputeDecoder', true);
-```
-
-[`Figure1_fromSessions.m`](Figure1_fromSessions.m) exports panels B–F as `Figure1.pdf` and `Figure1.png` with a space for panel A. It also saves the results MAT file and CSV tables. The example refits the decoder from the session files.

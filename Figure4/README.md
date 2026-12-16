@@ -27,13 +27,4 @@ axE = figure4E(dataRoot, 'circularStatsPath', circStatPath);
 - [`figure4D.m`](figure4D.m) plots signed on- and off-manifold projections relative to the no-opto control.
 - [`figure4E.m`](figure4E.m) plots paired orientation shifts with and without ACC inhibition. Set `circStatPath` to the folder containing `circ_mean.m` and `circ_corrcc.m`.
 
-If CircStat is already on the MATLAB path, omit the `circularStatsPath` name and value from the calls.
-
-## Save the combined figure
-
-```matlab
-r = Figure4_fromSessions(dataRoot, fullfile(pwd, 'Figure4_results'), ...
-    'circularStatsPath', circStatPath, 'BOptions', {'useParallel', false});
-```
-
-[`Figure4_fromSessions.m`](Figure4_fromSessions.m) shares the geometry fit for panels C and D by default. It exports panels B–E as `Figure4.pdf`, `Figure4.png`, and `Figure4.fig`, with spaces for panels A and F. It also saves the statistics report.
+If CircStat is already on the MATLAB path, omit the `circularStatsPath` option in the call to `figure4E`.
