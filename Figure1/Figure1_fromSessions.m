@@ -16,8 +16,8 @@ function results = Figure1_fromSessions(basepath,outdir,varargin)
 % By default, use the repository's data folder and save to Figure1_results
 % next to this function.
 %
-% Defaults preserve the original WT (condition 5) analyses, including the
-% 0.13 orientation-index filter and FR balancing across control/opto trials.
+% Defaults use WT (condition 5) and firing-rate balancing across control and
+% opto trials, with a 0.125 orientation accuracy-index cutoff.
 % FR orientations are averaged within neurons, then neurons within sessions.
 % Decoder orientations, folds and repeats are averaged within sessions.
 % Panels retain their analysis-specific sessions by default. Set

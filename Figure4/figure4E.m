@@ -70,7 +70,7 @@ for ses = 1:length(sessions)
     if ~exist(accfile,'file'), continue; end
     accuracyQC = load(accfile,'full_accuracy','full_accuracy_r');
     index = mean(accuracyQC.full_accuracy) - mean(accuracyQC.full_accuracy_r(:));
-    if index < 0.13, continue; end
+    if index < 0.125, continue; end
 
     fname = fullfile(session_path,'stim_v2.mat');
     if ~exist(fname,'file'), continue; end

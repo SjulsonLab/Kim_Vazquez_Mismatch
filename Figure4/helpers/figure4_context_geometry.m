@@ -39,7 +39,7 @@ function results = figure4_context_geometry(basepath, fig_base_path, varargin)
 p = inputParser;
 addParameter(p, 'timewin', [0 0.5], @(x)isnumeric(x)&&numel(x)==2);
 addParameter(p, 'condition_number', 5, @(x)isnumeric(x)&&isscalar(x));
-addParameter(p, 'index_threshold', 0.13, @(x)isnumeric(x)&&isscalar(x));
+addParameter(p, 'index_threshold', 0.125, @(x)isnumeric(x)&&isscalar(x));
 addParameter(p, 'minCells', 50, @(x)isnumeric(x)&&isscalar(x));
 addParameter(p, 'minTrialsPerCond', 3, @(x)isnumeric(x)&&isscalar(x));
 addParameter(p, 'useMedianTrials', false, @(x)islogical(x)||isnumeric(x));

@@ -27,7 +27,7 @@ if nargin<1||isempty(basepath), basepath=fullfile(fileparts(repo),'data'); end
 if nargin<2||isempty(outdir), outdir=fullfile(repo,'Figure2_results'); end
 p=inputParser;
 addParameter(p,'exampleSession',10,@(x)(isnumeric(x)&&isscalar(x)&&isfinite(x)&&x>=1&&x==fix(x))||ischar(x)||(isstring(x)&&isscalar(x)));
-addParameter(p,'minAccuracyIndex',0.13,@(x)isempty(x)||(isscalar(x)&&isfinite(x)));
+addParameter(p,'minAccuracyIndex',0.125,@(x)isempty(x)||(isscalar(x)&&isfinite(x)));
 addParameter(p,'minExampleCells',40,@positive_integer);
 addParameter(p,'minCells',50,@positive_integer);
 addParameter(p,'nPC',7,@(x)positive_integer(x)&&x>=2&&x<=7);

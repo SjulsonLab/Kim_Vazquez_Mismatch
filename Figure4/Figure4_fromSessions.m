@@ -28,7 +28,7 @@ prm=p.Results;
 
 before=findall(groot,'Type','figure');
 try
-    [sources.B,results.B]=figure4B(basepath,prm.BOptions{:},'visible','off');
+    [sources.B,results.B]=figure4B(basepath,prm.BOptions{:},'visible','off','printStats',false);
     shareGeometry=isempty(prm.panelD) && isempty(prm.COptions) && isempty(prm.DOptions);
     if shareGeometry
         [sources.C,results.C]=figure4C(basepath,'collectOnManifold',true,'visible','off');

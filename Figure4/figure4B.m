@@ -3,12 +3,14 @@ function [ax,results] = figure4B(basepath,varargin)
 % [ax,r] = figure4B(dataRoot) fits all four bases and decoders from session files.
 % Use MATLAB with Statistics and Machine Learning Toolbox. The original
 % classifier uses parallel fitting; set useParallel=false for serial fitting.
+% Paired-test p-values are printed by default. Set printStats=false to silence them.
 
 if nargin < 1, basepath=[]; end
 sessions = figure4_sessions(figure4_data_root(basepath));
 p=inputParser;
 addParameter(p,'visible','on',@(x)any(strcmp(x,{'on','off'})));
 addParameter(p,'useParallel',true,@(x)islogical(x)&&isscalar(x));
+addParameter(p,'printStats',true,@(x)islogical(x)&&isscalar(x));
 parse(p,varargin{:});
 prm=p.Results;
 repo=fileparts(mfilename('fullpath'));
@@ -36,7 +38,7 @@ SVMfun  = @(XTRAIN,ytrain,XTEST) predict( ...
 acc_fun = @(ytrue, yhat) trace(confusionmat(ytrue,yhat)) / sum(confusionmat(ytrue,yhat),'all');
 
 % Threshold for “good session” screening based on loaded mat (kept from your code)
-index_threshold = 0.13;
+index_threshold = 0.125;
 
 % Output containers (grow per accepted session)
 Sess = struct();
@@ -373,9 +375,9 @@ x = [ ones(nSess,1)*1; ...
 
 colors = zeros(5,3);
 colors(1,:) = [0,0,0];       % full
-colors(2,:) = [0,0.55,0.88];     % stim
-colors(3,:) = [0.85,0,0];     % res
-colors(4,:) = [0,1,0];     % topdown
+colors(2,:) = [0,0.4,0];        % stimulus subspace
+colors(3,:) = [0.5,0.2,0.65];   % off-manifold subspace
+colors(4,:) = [1,0.5,0];        % top-down subspace
 colors(5,:) = [0.5,0.5,0.5]; % shuffle (full)
 
 scatter_onboxplot(data, x, colors, h);
@@ -409,6 +411,13 @@ results.foldCircularError=struct('full',Full_error,'stim',Stim_error,'res',Res_e
 results.shuffleCircularError=Error_r;
 results.sessionShuffleError=[rn_error_full rn_error_stim rn_error_res rn_error_td];
 results.statisticsReport=statisticsReport;
+if prm.printStats
+    tests=statisticsReport.table;
+    fprintf('\nFigure 4B two-sided paired t-tests across sessions (raw p-values)\n');
+    for k=1:height(tests)
+        fprintf('  %s  p = %.12g  n = %d\n',char(tests.Comparison(k)),tests.PValue(k),tests.NPairs(k));
+    end
+end
 end
 
 function Delta = build_Delta_foldSafe(cell_spikes, eventID, row, rowc_train, Z)

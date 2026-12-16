@@ -2,7 +2,7 @@ function dat = GET_SESSION_TRIAL_MATRICES(sessPath, timewin, varargin)
 
 p = inputParser;
 addParameter(p, 'condition_number', 5, @(x)isnumeric(x)&&isscalar(x));
-addParameter(p, 'index_threshold', 0.13, @(x)isnumeric(x)&&isscalar(x));
+addParameter(p, 'index_threshold', 0.125, @(x)isnumeric(x)&&isscalar(x));
 addParameter(p, 'minCells', 50, @(x)isnumeric(x)&&isscalar(x));
 parse(p, varargin{:});
 

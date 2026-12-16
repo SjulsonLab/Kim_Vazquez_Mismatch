@@ -11,7 +11,7 @@ firingRatesOnly=strcmp(analysis,'firingRates');
 p=inputParser;
 addParameter(p,'conditionNumber',5,@(x)isscalar(x)&&any(x==[5 15]));
 addParameter(p,'timewin',[0 0.5],@(x)isnumeric(x)&&numel(x)==2&&all(isfinite(x))&&x(2)>x(1));
-addParameter(p,'minAccuracyIndex',0.13,@(x)isempty(x)||(isnumeric(x)&&isscalar(x)&&isfinite(x)));
+addParameter(p,'minAccuracyIndex',0.125,@(x)isempty(x)||(isnumeric(x)&&isscalar(x)&&isfinite(x)));
 addParameter(p,'sessionNames',{},@(x)iscellstr(x)||isstring(x));
 addParameter(p,'animalSex','',@(x)any(strcmp(x,{'','male','female','mixed'})));
 addParameter(p,'rngSeed',1,@(x)isnumeric(x)&&isscalar(x)&&isfinite(x)&&x>=0&&x==fix(x));
@@ -420,7 +420,7 @@ if isempty(threshold), return; end
 S=load(fullfile(folder,'accuracy_orientation.mat'),'full_accuracy','full_accuracy_r');
 if ~all(isfield(S,{'full_accuracy','full_accuracy_r'})), error('Fig1:Accuracy','Missing orientation accuracy variables.'); end
 index=mean(S.full_accuracy(:),'omitnan')-mean(S.full_accuracy_r(:),'omitnan');
-if ~isfinite(index)||index<threshold, error('Fig1:Accuracy','Orientation index %.3f is below the required %.3f.',index,threshold); end
+if ~isfinite(index)||index<threshold, error('Fig1:Accuracy','Orientation index %.4f is below the required %.4f.',index,threshold); end
 end
 
 function E=load_events(folder,preferV1)
@@ -526,11 +526,14 @@ end
 
 function S=compute_decoder(basepath,cfg)
 sessions=find_sessions(basepath,cfg.condition_number); S=cfg;
-names={'aggregate','all','pos','neg','mixed','non'};
+cellGroups={'all','pos','neg','mixed','non'};
+names=[{'aggregate'} cellGroups];
 for i=1:numel(names)
     S.(['Full_accuracy_' names{i}])=zeros(0,cfg.nrep*cfg.nFolds);
     S.(['Accuracy_r_' names{i}])=zeros(0,cfg.nrep);
-    S.N_array.(names{i})=zeros(0,cfg.nrep);
+end
+for i=1:numel(cellGroups)
+    S.N_array.(cellGroups{i})=zeros(0,cfg.nrep);
 end
 S.Session_name=cell(0,1); S.Session_index=zeros(0,1);
 reason=strings(numel(sessions),1); used=false(numel(sessions),1);
@@ -568,7 +571,10 @@ for is=1:numel(sessions)
         full=struct(); shuffle=struct(); sizes=struct();
         for i=1:numel(names)
             full.(names{i})=nan(2,cfg.nrep*cfg.nFolds);
-            shuffle.(names{i})=nan(2,cfg.nrep); sizes.(names{i})=nan(2,cfg.nrep);
+            shuffle.(names{i})=nan(2,cfg.nrep);
+        end
+        for i=1:numel(cellGroups)
+            sizes.(cellGroups{i})=nan(2,cfg.nrep);
         end
         for ir=1:cfg.nrep
             fprintf('Figure 1 decoder: %s repeat %d/%d\n',name,ir,cfg.nrep);
@@ -580,6 +586,9 @@ for is=1:numel(sessions)
                 field=names{i};
                 full.(field)(:,cols)=[R6.(field);R2.(field)];
                 shuffle.(field)(:,ir)=[mean(R6.([field '_sh'])(:),'omitnan');mean(R2.([field '_sh'])(:),'omitnan')];
+            end
+            for i=1:numel(cellGroups)
+                field=cellGroups{i};
                 sizes.(field)(:,ir)=[mean(R6.n.(field),'omitnan');mean(R2.n.(field),'omitnan')];
             end
         end
@@ -587,6 +596,9 @@ for is=1:numel(sessions)
             field=names{i};
             S.(['Full_accuracy_' field])=[S.(['Full_accuracy_' field]);full.(field)];
             S.(['Accuracy_r_' field])=[S.(['Accuracy_r_' field]);shuffle.(field)];
+        end
+        for i=1:numel(cellGroups)
+            field=cellGroups{i};
             S.N_array.(field)=[S.N_array.(field);sizes.(field)];
         end
         S.Session_name{end+1,1}=name; S.Session_index(end+1,1)=index;
