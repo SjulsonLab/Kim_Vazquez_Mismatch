@@ -1,30 +1,30 @@
 # Figure 4
 
-Open the repository root as the current folder in MATLAB. Use Statistics and Machine Learning Toolbox and the processed session files. Set `dataRoot` to the parent of the `05*` control experiment folder. Panel E also uses CircStat.
+Open the repository root as the current folder in MATLAB. Use Statistics and Machine Learning Toolbox. Set `dataRoot` to the parent of the `05*` control experiment folder.
 
-## Make panel B and see its p-values
+## Generate panels B, C, and D
 
 ```matlab
 addpath(fullfile(pwd, 'Figure4'))
 dataRoot = '/path/to/MMN';
-[axB, rB] = figure4B(dataRoot, 'useParallel', false);
-disp(rB.statisticsReport.table(:, {'Comparison', 'NPairs', 'PValue'}))
-exportgraphics(ancestor(axB, 'figure'), 'Figure4B.pdf', 'ContentType', 'vector');
+axB = figure4B(dataRoot, 'useParallel', false, 'printStats', false);
+axC = figure4C(dataRoot);  % Off-manifold projections
+axD = figure4D(dataRoot);  % Signed projections relative to the no-opto control
 ```
 
-[`figure4B.m`](figure4B.m) plots orientation decoding in the full population, stimulus subspace, off-manifold subspace, and top-down subspace. It prints raw p-values and the number of paired sessions by default. The example fits the decoder serially.
+## Generate panel E
 
-## Make panels C–E
+Use the CircStat copy bundled in the repository for the paired orientation shifts.
 
 ```matlab
-circStatPath = '/path/to/CircStat';
-axC = figure4C(dataRoot);
-axD = figure4D(dataRoot);
+circStatPath = fullfile(pwd, 'Figure2', 'third_party', 'CircStat');
 axE = figure4E(dataRoot, 'circularStatsPath', circStatPath);
 ```
 
-- [`figure4C.m`](figure4C.m) plots no-opto and opto projections on the off-manifold novelty axis.
-- [`figure4D.m`](figure4D.m) plots signed on- and off-manifold projections relative to the no-opto control.
-- [`figure4E.m`](figure4E.m) plots paired orientation shifts with and without ACC inhibition. Set `circStatPath` to the folder containing `circ_mean.m` and `circ_corrcc.m`.
+## Save a panel as PDF
 
-If CircStat is already on the MATLAB path, omit the `circularStatsPath` option in the call to `figure4E`.
+```matlab
+exportgraphics(ancestor(axB, 'figure'), 'Figure4B.pdf', 'ContentType', 'vector');
+```
+
+Use the axes and filename for your panel, such as `axE` and `Figure4E.pdf`.

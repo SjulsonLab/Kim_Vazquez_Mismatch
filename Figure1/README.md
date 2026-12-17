@@ -1,32 +1,34 @@
 # Figure 1
 
-Open the repository root as the current folder in MATLAB. Run the commands below in the Command Window.
+Open the repository root as the current folder in MATLAB and run these commands in the Command Window.
 
 ## Draw the schematic in panel B
 
 ```matlab
 addpath(fullfile(pwd, 'Figure1'))
 axB = figure1B();
-exportgraphics(ancestor(axB, 'figure'), 'Figure1B.pdf', 'ContentType', 'vector');
 ```
 
-[`figure1B.m`](figure1B.m) draws the model schematic with MATLAB alone. The last line saves it as a PDF in the current folder.
+[`figure1B.m`](figure1B.m) draws the schematic with MATLAB alone.
 
 ## Generate panels C–F from session files
 
-Use MATLAB with Statistics and Machine Learning Toolbox. Set `dataRoot` to the parent of the `05*` control experiment folder. The session folders are inside that experiment folder.
+Use Statistics and Machine Learning Toolbox. Set `dataRoot` to the parent of the `05*` control experiment folder.
 
 ```matlab
 dataRoot = '/path/to/MMN';
-[axC, rates] = figure1C(dataRoot);
-axD = figure1D(rates);
-axE = figure1E(rates);
-[axF, decoding] = figure1F(dataRoot);
+[axC, rates] = figure1C(dataRoot);  % Response-index distributions
+axD = figure1D(rates);              % Session-average firing rates
+axE = figure1E(rates);              % Response-polarity plots
+axF = figure1F(dataRoot);           % Standard versus deviant decoding
 ```
 
-- [`figure1C.m`](figure1C.m) computes firing rates and plots the standard and deviant response-index distributions.
-- [`figure1D.m`](figure1D.m) plots paired session-average standard, control, and deviant rates.
-- [`figure1E.m`](figure1E.m) plots the positive, negative, and zero response fractions for DD, SSA, and MMN.
-- [`figure1F.m`](figure1F.m) runs the nested standard-versus-deviant decoder and plots accuracy above the shuffled baseline. See `decoding.stats.FvsShuffle` for its p-values.
-
 Panels D and E can also take `dataRoot` directly to compute their own rates.
+
+## Save a panel as PDF
+
+```matlab
+exportgraphics(ancestor(axB, 'figure'), 'Figure1B.pdf', 'ContentType', 'vector');
+```
+
+Use the axes and filename for your panel, such as `axE(1)` and `Figure1E.pdf`.
